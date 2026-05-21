@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::content}, 'Quản trị')}">
+<body>
+<div th:fragment="content">
+    <div class="section-head">
+        <div>
+            <h1>Quản trị</h1>
+            <p>Tổng quan nhanh cho thư viện.</p>
+        </div>
+    </div>
+    <div class="metric-grid mb-4">
+        <div class="metric"><span>Sách</span><strong th:text="${bookCount}">0</strong></div>
+        <div class="metric"><span>Danh mục</span><strong th:text="${categoryCount}">0</strong></div>
+        <div class="metric"><span>Tài khoản</span><strong th:text="${userCount}">0</strong></div>
+        <div class="metric"><span>Chờ duyệt</span><strong th:text="${pendingLoanCount}">0</strong></div>
+        <div class="metric"><span>Đang mượn</span><strong th:text="${activeLoanCount}">0</strong></div>
+    </div>
+    <section class="panel">
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" th:href="@{/admin/loans(status='PENDING')}">Duyệt yêu cầu</a>
+            <a class="btn btn-outline-primary" th:href="@{/admin/books/create}">Thêm sách</a>
+            <a class="btn btn-outline-primary" th:href="@{/admin/categories}">Danh mục</a>
+            <a class="btn btn-outline-secondary" th:href="@{/books}">Tra cứu</a>
+        </div>
+    </section>
+</div>
+</body>
+</html>

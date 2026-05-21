@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::content}, 'Thông báo')}">
+<body>
+<div th:fragment="content">
+    <div class="section-head">
+        <div>
+            <h1>Thông báo</h1>
+            <p>Cập nhật trạng thái yêu cầu mượn và trả sách.</p>
+        </div>
+        <form th:action="@{/notifications/read-all}" method="post">
+            <button class="btn btn-outline-primary" type="submit">Đánh dấu đã đọc</button>
+        </form>
+    </div>
+    <section class="notification-list">
+        <article th:each="item : ${notifications.content}" class="notification-item" th:classappend="${!item.readFlag} ? ' unread'">
+            <div class="notification-icon"><i class="bi bi-bell"></i></div>
+            <div>
+                <h2 th:text="${item.title}">Tiêu đề</h2>
+                <p th:text="${item.message}">Nội dung</p>
+                <span th:text="${#temporals.format(item.createdAt, 'dd/MM/yyyy HH:mm')}">01/01/2026</span>
+            </div>
+        </article>
+        <div th:if="${notifications.isEmpty()}" class="empty-state">Chưa có thông báo.</div>
+    </section>
+</div>
+</body>
+</html>

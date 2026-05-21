@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::content}, 'Sửa danh mục')}">
+<body>
+<div th:fragment="content">
+    <section class="panel">
+        <h1 class="h3 fw-bold mb-4">Sửa danh mục</h1>
+        <form th:action="@{/admin/categories/edit/{id}(id=${category.id})}" th:object="${category}" method="post" class="row g-3">
+            <div class="col-md-6"><label class="form-label">Tên danh mục</label><input class="form-control" th:field="*{name}"></div>
+            <div class="col-12"><label class="form-label">Mô tả</label><textarea class="form-control" rows="5" th:field="*{description}"></textarea></div>
+            <div class="col-12 d-flex gap-2"><button class="btn btn-primary" type="submit">Cập nhật</button><a class="btn btn-outline-secondary" th:href="@{/admin/categories}">Hủy</a></div>
+        </form>
+    </section>
+</div>
+</body>
+</html>

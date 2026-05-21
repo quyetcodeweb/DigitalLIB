@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::content}, 'Sách yêu thích')}">
+<body>
+<div th:fragment="content">
+    <div class="section-head">
+        <div>
+            <h1>Sách yêu thích</h1>
+            <p>Lưu lại những đầu sách bạn muốn đọc sau.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/books}"><i class="bi bi-search"></i> Tìm thêm</a>
+    </div>
+    <div class="book-grid">
+        <article th:each="book : ${books.content}" class="book-card lift">
+            <img class="book-cover" th:src="${book.imageUrl}" th:alt="${book.title}">
+            <div class="book-body">
+                <span class="badge badge-soft" th:text="${book.categoryName}">Danh mục</span>
+                <h2 th:text="${book.title}">Tên sách</h2>
+                <p th:text="${book.author}">Tác giả</p>
+                <div class="book-actions">
+                    <a class="btn btn-sm btn-primary" th:href="@{/books/{id}(id=${book.id})}">Chi tiết</a>
+                    <form th:action="@{/favorites/{id}/remove(id=${book.id})}" method="post">
+                        <button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-heartbreak"></i></button>
+                    </form>
+                </div>
+            </div>
+        </article>
+    </div>
+    <div th:if="${books.isEmpty()}" class="empty-state">Chưa có sách yêu thích.</div>
+</div>
+</body>
+</html>

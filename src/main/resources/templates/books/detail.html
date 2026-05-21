@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/main :: layout(~{::content}, 'Chi tiết sách')}">
+<body>
+<div th:fragment="content">
+    <a class="btn btn-outline-secondary btn-sm mb-3" th:href="@{/books}"><i class="bi bi-arrow-left"></i> Sách</a>
+    <section class="book-detail">
+        <img class="book-detail-cover" th:src="${book.imageUrl}" th:alt="${book.title}">
+        <div class="book-detail-content">
+            <span class="badge badge-soft" th:text="${book.categoryName}">Danh mục</span>
+            <h1 th:text="${book.title}">Tên sách</h1>
+            <p class="lead" th:text="${book.author}">Tác giả</p>
+            <div class="detail-metrics">
+                <div><span>ISBN</span><strong th:text="${book.isbn}">ISBN</strong></div>
+                <div><span>NXB</span><strong th:text="${book.publisher}">NXB</strong></div>
+                <div><span>Năm</span><strong th:text="${book.publishedYear}">2026</strong></div>
+                <div><span>Còn</span><strong th:text="${book.quantity}">0</strong></div>
+            </div>
+            <p class="description" th:text="${book.description}">Mô tả sách</p>
+            <div class="d-flex flex-wrap gap-2">
+                <form sec:authorize="isAuthenticated()" th:action="@{/books/{id}/borrow(id=${book.id})}" method="post">
+                    <button class="btn btn-primary" type="submit" th:disabled="${book.quantity <= 0}">
+                        <i class="bi bi-send"></i> Gửi yêu cầu mượn
+                    </button>
+                </form>
+                <form sec:authorize="isAuthenticated()" th:if="${!isFavorite}" th:action="@{/favorites/{id}(id=${book.id})}" method="post">
+                    <button class="btn btn-outline-primary" type="submit"><i class="bi bi-heart"></i> Yêu thích</button>
+                </form>
+                <form sec:authorize="isAuthenticated()" th:if="${isFavorite}" th:action="@{/favorites/{id}/remove(id=${book.id})}" method="post">
+                    <input type="hidden" name="redirectTo" th:value="@{/books/{id}(id=${book.id})}">
+                    <button class="btn btn-outline-danger" type="submit"><i class="bi bi-heart-fill"></i> Bỏ yêu thích</button>
+                </form>
+                <a sec:authorize="isAnonymous()" class="btn btn-primary" th:href="@{/login}">Đăng nhập để mượn</a>
+                <a sec:authorize="hasRole('ADMIN')" class="btn btn-outline-primary" th:href="@{/admin/books/edit/{id}(id=${book.id})}">Sửa</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-head mt-4">
+        <div>
+            <h2>Đề xuất nổi bật</h2>
+            <p>Gợi ý nhanh cho lần đọc tiếp theo.</p>
+        </div>
+    </section>
+    <div class="book-grid">
+        <article th:each="item : ${featuredBooks}" class="book-card lift">
+            <img class="book-cover" th:src="${item.imageUrl}" th:alt="${item.title}">
+            <div class="book-body">
+                <h3 th:text="${item.title}">Tên sách</h3>
+                <p th:text="${item.author}">Tác giả</p>
+                <a class="btn btn-sm btn-outline-primary" th:href="@{/books/{id}(id=${item.id})}">Mở</a>
+            </div>
+        </article>
+    </div>
+</div>
+</body>
+</html>

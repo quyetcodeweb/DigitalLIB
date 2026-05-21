@@ -1,0 +1,40 @@
+# IDE
+
+.idea/
+.vscode/
+_.swp
+_.swo
+\*~
+.DS_Store
+
+# Build
+
+target/
+_.class
+_.jar
+_.war
+_.ear
+
+# Maven
+
+.m2/
+
+# Git
+
+.git/
+.gitignore
+
+# OS
+
+.DS_Store
+Thumbs.db
+
+# Documentation
+
+\*.md
+docs/
+
+# Tests
+
+src/test/
+.env.test

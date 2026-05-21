@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::content}, 'Quản lý mượn trả')}">
+<body>
+<div th:fragment="content">
+    <div class="section-head">
+        <div>
+            <h1>Duyệt mượn / trả sách</h1>
+            <p>Yêu cầu của người dùng cần admin xác nhận trước khi được mượn.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/admin/loans/create}">Tạo phiếu</a>
+    </div>
+
+    <section class="panel mb-4">
+        <form th:action="@{/admin/loans}" method="get" class="row g-3 align-items-end">
+            <div class="col-md-6"><label class="form-label">Từ khóa</label><input class="form-control" name="keyword" th:value="${keyword}" placeholder="Độc giả, sách, ISBN"></div>
+            <div class="col-md-3"><label class="form-label">Trạng thái</label><select class="form-select" name="status"><option value="">Tất cả</option><option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == status}"></option></select></div>
+            <div class="col-md-3 d-flex gap-2"><button class="btn btn-primary w-100" type="submit">Lọc</button><a class="btn btn-outline-secondary" th:href="@{/admin/loans}">Xóa</a></div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Độc giả</th><th>Sách</th><th>Ngày yêu cầu</th><th>Hạn trả</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
+                <tbody>
+                <tr th:each="loan : ${loans.content}">
+                    <td><strong th:text="${loan.fullName}">Người dùng</strong><div class="small text-muted" th:text="${loan.username}">username</div></td>
+                    <td><strong th:text="${loan.bookTitle}">Sách</strong><div class="small text-muted" th:text="${loan.bookIsbn}">ISBN</div></td>
+                    <td th:text="${#temporals.format(loan.borrowDate, 'dd/MM/yyyy')}">01/01/2026</td>
+                    <td th:text="${#temporals.format(loan.dueDate, 'dd/MM/yyyy')}">15/01/2026</td>
+                    <td><span class="badge status-badge" th:classappend="' status-' + ${#strings.toLowerCase(loan.status.name())}" th:text="${loan.status}">PENDING</span></td>
+                    <td class="text-end action-cell">
+                        <form th:if="${loan.status.name() == 'PENDING'}" class="d-inline" th:action="@{/admin/loans/{id}/approve(id=${loan.id})}" method="post">
+                            <button class="btn btn-sm btn-primary" type="submit">Duyệt</button>
+                        </form>
+                        <form th:if="${loan.status.name() == 'PENDING'}" class="d-inline" th:action="@{/admin/loans/{id}/reject(id=${loan.id})}" method="post">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Từ chối</button>
+                        </form>
+                        <form th:if="${loan.status.name() == 'BORROWED' || loan.status.name() == 'OVERDUE'}" class="d-inline" th:action="@{/admin/loans/{id}/return(id=${loan.id})}" method="post">
+                            <button class="btn btn-sm btn-outline-primary" type="submit">Trả sách</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:if="${loans.isEmpty()}" class="empty-state">Không có phiếu phù hợp.</div>
+    </section>
+</div>
+</body>
+</html>

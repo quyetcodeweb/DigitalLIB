@@ -1,0 +1,72 @@
+databaseChangeLog:
+  - changeSet:
+      id: 007-insert-roles
+      author: admin
+      comment: Insert default roles
+      changes:
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: name
+                  value: ROLE_ADMIN
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: name
+                  value: ROLE_USER
+
+  - changeSet:
+      id: 008-insert-admin-user
+      author: admin
+      comment: Insert admin user
+      changes:
+        - sql:
+            sql: INSERT INTO users (full_name, username, email, password, enabled, created_at, updated_at) VALUES ('Quản trị viên', 'admin', 'admin@thuvienso.com', '$2a$10$slYQmyNdGzin7olVN3p5Be7DlH.PKZbv5H8KnzzVgXXbVxzy990Ha', true, NOW(), NOW())
+            splitStatements: false
+
+  - changeSet:
+      id: 009-insert-user
+      author: admin
+      comment: Insert regular user
+      changes:
+        - sql:
+            sql: INSERT INTO users (full_name, username, email, password, enabled, created_at, updated_at) VALUES ('Người dùng', 'user', 'user@thuvienso.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcg7b3XeKeUxWdeS86E36jbMmFm', true, NOW(), NOW())
+            splitStatements: false
+
+  - changeSet:
+      id: 010-assign-admin-role
+      author: admin
+      comment: Assign ROLE_ADMIN to admin user
+      changes:
+        - sql:
+            sql: INSERT INTO user_roles (user_id, role_id) SELECT u.id, r.id FROM users u, roles r WHERE u.username = 'admin' AND r.name = 'ROLE_ADMIN'
+            splitStatements: false
+
+  - changeSet:
+      id: 011-assign-user-role
+      author: admin
+      comment: Assign ROLE_USER to regular user
+      changes:
+        - sql:
+            sql: INSERT INTO user_roles (user_id, role_id) SELECT u.id, r.id FROM users u, roles r WHERE u.username = 'user' AND r.name = 'ROLE_USER'
+            splitStatements: false
+
+  - changeSet:
+      id: 012-insert-categories
+      author: admin
+      comment: Insert default categories
+      changes:
+        - sql:
+            sql: INSERT INTO categories (name, description, created_at, updated_at) VALUES ('Lập trình', 'Các sách về lập trình máy tính, ngôn ngữ lập trình', NOW(), NOW()), ('Công nghệ thông tin', 'Các sách về công nghệ thông tin, hệ thống máy tính', NOW(), NOW()), ('Kinh doanh', 'Các sách về kinh doanh, quản lý, khởi nghiệp', NOW(), NOW())
+            splitStatements: false
+
+  - changeSet:
+      id: 013-insert-sample-books
+      author: admin
+      comment: Insert sample books
+      changes:
+        - sql:
+            sql: INSERT INTO books (title, author, isbn, publisher, published_year, quantity, description, image_url, category_id, created_at, updated_at) VALUES ('Lập trình Java cơ bản', 'Nguyễn Văn A', '978-1-234567-00-1', 'NXB Thế giới', 2022, 10, 'Sách hướng dẫn lập trình Java từ cơ bản đến nâng cao', 'https://via.placeholder.com/300x400?text=Java+Programming', 1, NOW(), NOW()), ('Spring Boot in Action', 'Craig Walls', '978-1-617294-94-2', 'Manning', 2015, 5, 'Hướng dẫn sử dụng Spring Boot để xây dựng ứng dụng web', 'https://via.placeholder.com/300x400?text=Spring+Boot', 1, NOW(), NOW()), ('Python for Everyone', 'Charles Severance', '978-1-449-35730-5', 'O''Reilly', 2016, 8, 'Cuốn sách hướng dẫn lập trình Python cho mọi người', 'https://via.placeholder.com/300x400?text=Python', 1, NOW(), NOW())
+            splitStatements: false

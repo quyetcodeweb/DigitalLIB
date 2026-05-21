@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::content}, 'Sửa sách')}">
+<body>
+<div th:fragment="content">
+    <section class="panel">
+        <h1 class="h3 fw-bold mb-4">Sửa sách</h1>
+        <form th:action="@{/admin/books/edit/{id}(id=${book.id})}" th:object="${book}" method="post" enctype="multipart/form-data" class="row g-3">
+            <div class="col-md-6"><label class="form-label">Tên sách</label><input class="form-control" th:field="*{title}"></div>
+            <div class="col-md-6"><label class="form-label">Tác giả</label><input class="form-control" th:field="*{author}"></div>
+            <div class="col-md-4"><label class="form-label">ISBN</label><input class="form-control" th:field="*{isbn}"></div>
+            <div class="col-md-4"><label class="form-label">Nhà xuất bản</label><input class="form-control" th:field="*{publisher}"></div>
+            <div class="col-md-2"><label class="form-label">Năm</label><input type="number" class="form-control" th:field="*{publishedYear}"></div>
+            <div class="col-md-2"><label class="form-label">Số lượng</label><input type="number" class="form-control" th:field="*{quantity}"></div>
+            <div class="col-md-6"><label class="form-label">Danh mục</label><select class="form-select" th:field="*{categoryId}"><option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option></select></div>
+            <div class="col-md-6">
+                <label class="form-label">Ảnh bìa từ máy</label>
+                <input type="file" class="form-control" name="imageFile" accept="image/png,image/jpeg,image/webp,image/gif">
+                <div class="form-text">Để trống nếu muốn giữ ảnh hiện tại.</div>
+            </div>
+            <div class="col-md-3" th:if="${book.imageUrl}">
+                <label class="form-label">Ảnh hiện tại</label>
+                <img class="book-cover rounded border" th:src="${book.imageUrl}" th:alt="${book.title}">
+            </div>
+            <div class="col-12"><label class="form-label">Mô tả</label><textarea class="form-control" rows="5" th:field="*{description}"></textarea></div>
+            <div class="col-12 d-flex gap-2"><button class="btn btn-primary" type="submit">Cập nhật</button><a class="btn btn-outline-secondary" th:href="@{/admin/books}">Hủy</a></div>
+        </form>
+    </section>
+</div>
+</body>
+</html>

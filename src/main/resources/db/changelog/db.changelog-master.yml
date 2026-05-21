@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: classpath:db/changelog/001-init-schema.yml
+  - include:
+      file: classpath:db/changelog/002-seed-data.yml
+  - include:
+      file: classpath:db/changelog/003-create-loans.yml
+  - include:
+      file: classpath:db/changelog/004-user-features.yml

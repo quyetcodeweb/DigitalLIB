@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/main :: layout(~{::content}, 'Trang chủ')}">
+<body>
+<div th:fragment="content">
+    <section class="hero-band mb-4">
+        <div class="hero-content">
+            <span class="eyebrow">Thư viện số</span>
+            <h1>Tra cứu, mượn sách dễ dàng!
+            </h1>
+            <p>Tra cứu nhanh, lưu sách yêu thích, gửi yêu cầu mượn.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary" th:href="@{/books}"><i class="bi bi-search"></i> Tìm sách</a>
+                <a class="btn btn-outline-primary" sec:authorize="isAuthenticated()" th:href="@{/favorites}"><i class="bi bi-heart"></i> Yêu thích</a>
+                <a class="btn btn-outline-primary" sec:authorize="isAnonymous()" th:href="@{/login}">Đăng nhập</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="metric"><span>Sách</span><strong th:text="${books.totalElements}">0</strong></div>
+            <div class="metric"><span>Danh mục</span><strong th:text="${#lists.size(categories)}">0</strong></div>
+        </div>
+    </section>
+
+    <section class="section-head">
+        <div>
+            <h2>Sách nổi bật</h2>
+            <p>Những đầu sách được quan tâm trong hệ thống.</p>
+        </div>
+        <a class="btn btn-sm btn-outline-primary" th:href="@{/books}">Xem tất cả</a>
+    </section>
+    <div class="book-grid mb-4">
+        <article th:each="book : ${featuredBooks}" class="book-card lift">
+            <img class="book-cover" th:src="${book.imageUrl}" th:alt="${book.title}">
+            <div class="book-body">
+                <span class="badge badge-soft" th:text="${book.categoryName}">Danh mục</span>
+                <h3 th:text="${book.title}">Tên sách</h3>
+                <p th:text="${book.author}">Tác giả</p>
+                <a class="btn btn-sm btn-primary" th:href="@{/books/{id}(id=${book.id})}">Chi tiết</a>
+            </div>
+        </article>
+    </div>
+
+    <section class="section-head">
+        <div>
+            <h2>Sách mới</h2>
+            <p>Cập nhật mới nhất trong kho sách.</p>
+        </div>
+    </section>
+    <div class="book-grid">
+        <article th:each="book : ${books.content}" class="book-card lift">
+            <img class="book-cover" th:src="${book.imageUrl}" th:alt="${book.title}">
+            <div class="book-body">
+                <h3 th:text="${book.title}">Tên sách</h3>
+                <p th:text="${book.author}">Tác giả</p>
+                <a class="btn btn-sm btn-outline-primary" th:href="@{/books/{id}(id=${book.id})}">Mở</a>
+            </div>
+        </article>
+    </div>
+</div>
+</body>
+</html>

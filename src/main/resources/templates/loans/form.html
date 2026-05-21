@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::content}, 'Tạo phiếu mượn')}">
+<body>
+<div th:fragment="content">
+    <section class="panel">
+        <h1 class="h3 fw-bold mb-4">Tạo phiếu mượn</h1>
+        <form th:action="@{/admin/loans/create}" th:object="${loanRequest}" method="post" class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Độc giả</label>
+                <select class="form-select" th:field="*{userId}">
+                    <option value="">Chọn độc giả</option>
+                    <option th:each="user : ${users}" th:value="${user.id}" th:text="${user.fullName + ' (' + user.username + ')'}"></option>
+                </select>
+                <div class="text-danger small" th:errors="*{userId}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Sách</label>
+                <select class="form-select" th:field="*{bookId}">
+                    <option value="">Chọn sách</option>
+                    <option th:each="book : ${books}" th:value="${book.id}" th:text="${book.title + ' - còn ' + book.quantity}"></option>
+                </select>
+                <div class="text-danger small" th:errors="*{bookId}"></div>
+            </div>
+            <div class="col-md-4"><label class="form-label">Hạn trả</label><input type="date" class="form-control" th:field="*{dueDate}"><div class="text-danger small" th:errors="*{dueDate}"></div></div>
+            <div class="col-md-8"><label class="form-label">Ghi chú</label><input class="form-control" th:field="*{note}" placeholder="Tình trạng sách, ghi chú thủ thư..."></div>
+            <div class="col-12 d-flex gap-2"><button class="btn btn-primary" type="submit">Tạo phiếu</button><a class="btn btn-outline-secondary" th:href="@{/admin/loans}">Hủy</a></div>
+        </form>
+    </section>
+</div>
+</body>
+</html>

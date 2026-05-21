@@ -1,0 +1,69 @@
+version: "3.8"
+
+services:
+  # MySQL Database Service
+  mysql:
+    image: mysql:8.0
+    container_name: thuvienso_mysql
+    environment:
+      MYSQL_DATABASE: thuvienso_db
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_USER: thuvienso_user
+      MYSQL_PASSWORD: user123
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - thuvienso_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+      interval: 10s
+
+  # Spring Boot Application Service
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: thuvienso_app
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/thuvienso_db
+      SPRING_DATASOURCE_USERNAME: thuvienso_user
+      SPRING_DATASOURCE_PASSWORD: user123
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:mysql://mysql:3306/thuvienso_db
+      DB_USERNAME: thuvienso_user
+      DB_PASSWORD: user123
+    ports:
+      - "8080:8080"
+    networks:
+      - thuvienso_network
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--quiet",
+          "--tries=1",
+          "--spider",
+          "http://localhost:8080/",
+        ]
+      timeout: 10s
+      retries: 3
+      interval: 30s
+      start_period: 40s
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  thuvienso_network:
+    driver: bridge

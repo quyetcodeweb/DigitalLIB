@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::content}, 'Phiếu mượn')}">
+<body>
+<div th:fragment="content">
+    <div class="section-head">
+        <div>
+            <h1>Phiếu mượn</h1>
+            <p>Theo dõi yêu cầu đang chờ, sách đang mượn và lịch sử trả.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/books}"><i class="bi bi-search"></i> Tìm sách</a>
+    </div>
+    <section class="panel">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Sách</th><th>Ngày yêu cầu</th><th>Hạn trả</th><th>Ngày trả</th><th>Trạng thái</th></tr></thead>
+                <tbody>
+                <tr th:each="loan : ${loans.content}">
+                    <td><a th:href="@{/books/{id}(id=${loan.bookId})}" th:text="${loan.bookTitle}">Tên sách</a><div class="small text-muted" th:text="${loan.bookIsbn}">ISBN</div></td>
+                    <td th:text="${#temporals.format(loan.borrowDate, 'dd/MM/yyyy')}">01/01/2026</td>
+                    <td th:text="${#temporals.format(loan.dueDate, 'dd/MM/yyyy')}">15/01/2026</td>
+                    <td th:text="${loan.returnDate != null ? #temporals.format(loan.returnDate, 'dd/MM/yyyy') : '-'}">-</td>
+                    <td><span class="badge status-badge" th:classappend="' status-' + ${#strings.toLowerCase(loan.status.name())}" th:text="${loan.status}">PENDING</span></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:if="${loans.isEmpty()}" class="empty-state">Bạn chưa có phiếu mượn nào.</div>
+    </section>
+</div>
+</body>
+</html>

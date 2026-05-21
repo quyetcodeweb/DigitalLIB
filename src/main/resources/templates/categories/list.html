@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::content}, 'Danh mục sách')}">
+<body>
+<div th:fragment="content">
+    <div class="toolbar">
+        <div>
+            <h1 class="h2 fw-bold mb-1">Danh mục sách</h1>
+            <p class="text-muted-soft mb-0">Duyệt kho sách theo các nhóm chủ đề.</p>
+        </div>
+    </div>
+    <div class="row g-3">
+        <div th:each="category : ${categories}" class="col-md-6 col-lg-4">
+            <section class="panel h-100">
+                <h2 class="h5 fw-bold" th:text="${category.name}">Danh mục</h2>
+                <p class="text-muted-soft" th:text="${#strings.abbreviate(category.description, 160)}">Mô tả</p>
+                <a class="btn btn-outline-primary btn-sm" th:href="@{/books(categoryId=${category.id})}">Xem sách</a>
+            </section>
+        </div>
+    </div>
+    <div th:if="${categories.isEmpty()}" class="panel text-center">Chưa có danh mục nào.</div>
+</div>
+</body>
+</html>

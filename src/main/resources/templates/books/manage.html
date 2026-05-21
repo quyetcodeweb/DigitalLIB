@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::content}, 'Quản lý sách')}">
+<body>
+<div th:fragment="content">
+    <div class="toolbar">
+        <div>
+            <h1 class="h2 fw-bold mb-1">Quản lý sách</h1>
+            <p class="text-muted-soft mb-0">Thêm, sửa, xóa và theo dõi số lượng sách trong kho.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/admin/books/create}">Thêm sách</a>
+    </div>
+
+    <section class="panel">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Sách</th>
+                    <th>Tác giả</th>
+                    <th>Danh mục</th>
+                    <th>ISBN</th>
+                    <th>Số lượng</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="book : ${books.content}">
+                    <td th:text="${book.id}">1</td>
+                    <td class="fw-semibold" th:text="${book.title}">Tên sách</td>
+                    <td th:text="${book.author}">Tác giả</td>
+                    <td><span class="badge badge-soft" th:text="${book.categoryName}">Danh mục</span></td>
+                    <td th:text="${book.isbn}">ISBN</td>
+                    <td th:text="${book.quantity}">0</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/books/edit/{id}(id=${book.id})}">Sửa</a>
+                        <form class="d-inline" th:action="@{/admin/books/delete/{id}(id=${book.id})}" method="post" onsubmit="return confirm('Xóa sách này?');">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:if="${books.isEmpty()}" class="text-center text-muted-soft py-4">Chưa có sách nào.</div>
+    </section>
+</div>
+</body>
+</html>

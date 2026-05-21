@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/main :: layout(~{::content}, 'Sách')}">
+<body>
+<div th:fragment="content">
+    <div class="section-head">
+        <div>
+            <h1>Sách</h1>
+            <p th:text="${books.totalElements} + ' kết quả'">0 kết quả</p>
+        </div>
+    </div>
+
+    <section class="panel mb-4">
+        <form th:action="@{/books}" method="get" th:object="${searchRequest}" data-validate>
+            <div class="search-grid">
+                <div class="span-6">
+                    <label class="form-label">Từ khóa</label>
+                    <input class="form-control" th:field="*{keyword}" placeholder="Tên sách, tác giả, ISBN">
+                </div>
+                <div class="span-3">
+                    <label class="form-label">Danh mục</label>
+                    <select class="form-select" th:field="*{categoryId}">
+                        <option value="">Tất cả</option>
+                        <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+                    </select>
+                </div>
+                <div class="span-3">
+                    <label class="form-label">Tác giả</label>
+                    <input class="form-control" th:field="*{author}">
+                </div>
+                <div class="span-3">
+                    <label class="form-label">ISBN</label>
+                    <input class="form-control" th:field="*{isbn}">
+                </div>
+                <div class="span-3">
+                    <label class="form-label">Nhà xuất bản</label>
+                    <input class="form-control" th:field="*{publisher}">
+                </div>
+                <div class="span-3">
+                    <label class="form-label">Từ năm</label>
+                    <input type="number" class="form-control" th:field="*{yearFrom}" min="1000" max="2100">
+                </div>
+                <div class="span-3">
+                    <label class="form-label">Đến năm</label>
+                    <input type="number" class="form-control" th:field="*{yearTo}" min="1000" max="2100">
+                </div>
+                <div class="span-12 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <label class="form-check m-0">
+                        <input class="form-check-input" type="checkbox" th:field="*{availableOnly}">
+                        <span class="form-check-label">Còn sách</span>
+                    </label>
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-secondary" th:href="@{/books}">Xóa lọc</a>
+                        <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i> Tìm</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <div class="book-grid">
+        <article th:each="book : ${books.content}" class="book-card lift">
+            <img class="book-cover" th:src="${book.imageUrl}" th:alt="${book.title}">
+            <div class="book-body">
+                <span class="badge badge-soft" th:text="${book.categoryName}">Danh mục</span>
+                <h2 th:text="${book.title}">Tên sách</h2>
+                <p th:text="${book.author}">Tác giả</p>
+                <div class="book-actions">
+                    <span class="badge" th:classappend="${book.quantity > 0} ? ' badge-available' : ' badge-empty'"
+                          th:text="${book.quantity > 0 ? 'Còn ' + book.quantity : 'Đã hết'}">Còn</span>
+                    <a class="btn btn-sm btn-primary" th:href="@{/books/{id}(id=${book.id})}">Chi tiết</a>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <div th:if="${books.isEmpty()}" class="empty-state">Không tìm thấy sách phù hợp.</div>
+
+    <nav class="mt-4" th:if="${books.totalPages > 1}">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${books.first} ? 'disabled'">
+                <a class="page-link" th:href="@{/books(page=${books.number - 1}, keyword=${searchRequest.keyword}, categoryId=${searchRequest.categoryId}, author=${searchRequest.author}, isbn=${searchRequest.isbn}, publisher=${searchRequest.publisher}, yearFrom=${searchRequest.yearFrom}, yearTo=${searchRequest.yearTo}, availableOnly=${searchRequest.availableOnly})}">Trước</a>
+            </li>
+            <li class="page-item active"><span class="page-link" th:text="${books.number + 1} + ' / ' + ${books.totalPages}">1 / 1</span></li>
+            <li class="page-item" th:classappend="${books.last} ? 'disabled'">
+                <a class="page-link" th:href="@{/books(page=${books.number + 1}, keyword=${searchRequest.keyword}, categoryId=${searchRequest.categoryId}, author=${searchRequest.author}, isbn=${searchRequest.isbn}, publisher=${searchRequest.publisher}, yearFrom=${searchRequest.yearFrom}, yearTo=${searchRequest.yearTo}, availableOnly=${searchRequest.availableOnly})}">Sau</a>
+            </li>
+        </ul>
+    </nav>
+</div>
+</body>
+</html>

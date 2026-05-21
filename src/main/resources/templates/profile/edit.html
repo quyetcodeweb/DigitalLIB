@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::content}, 'Hồ sơ')}">
+<body>
+<div th:fragment="content">
+    <div class="section-head">
+        <div>
+            <h1>Hồ sơ</h1>
+            <p>Cập nhật thông tin tài khoản dùng trong thư viện.</p>
+        </div>
+    </div>
+    <section class="panel narrow-panel">
+        <form th:action="@{/profile}" method="post" th:object="${profileUpdateRequest}" data-validate>
+            <div class="mb-3">
+                <label class="form-label">Tên đăng nhập</label>
+                <input class="form-control" th:value="${user.username}" disabled>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Họ tên</label>
+                <input class="form-control" th:field="*{fullName}" required maxlength="100">
+                <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input class="form-control" type="email" th:field="*{email}" required maxlength="100">
+                <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+            </div>
+            <button class="btn btn-primary" type="submit"><i class="bi bi-check2"></i> Cập nhật</button>
+        </form>
+    </section>
+</div>
+</body>
+</html>
